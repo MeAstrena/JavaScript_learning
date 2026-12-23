@@ -73,7 +73,7 @@ function createFooter() {
 
 // Сама игра
 let board = [];
-let totalMines = 10;
+let totalMines = 1;
 let isGameOver = false;
 let isFirstClick = true;
 

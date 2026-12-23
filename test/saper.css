@@ -1,7 +1,5 @@
 .board {
     display: grid;
-    grid-template-columns: repeat(10, 35px);
-    grid-template-rows: repeat(10, 35px);
     gap: 0;
     width: max-content;
     margin: 20px auto;

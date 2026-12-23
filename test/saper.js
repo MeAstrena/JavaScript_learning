@@ -1,5 +1,6 @@
 let board = [];
-let totalMines = 10;
+let sizeBoard = 30;
+let totalMines = 150;
 let isGameOver = false;
 let isFirstClick = true;
 
@@ -17,16 +18,20 @@ function Game() {
     console.log("Game started");
     const boardElement = document.createElement('div');
     boardElement.className = 'board';
+
+    boardElement.style.gridTemplateColumns = `repeat(${sizeBoard}, 35px)`;
+    boardElement.style.gridTemplateRows = `repeat(${sizeBoard}, 35px)`;
+
     let button = document.createElement('button');
     button.textContent = "Restart";
     button.className = "hidden";
     document.body.appendChild(button);
 
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < sizeBoard; i++) {
         let rowData = [];
         const row = document.createElement('div');
         row.className = 'row';
-        for (let j = 0; j < 10; j++) {
+        for (let j = 0; j < sizeBoard; j++) {
             rowData.push(createCells());
             const cell = document.createElement('div');
             cell.className = 'cell';
@@ -65,8 +70,8 @@ function Game() {
     function placeMines(FX, FY) {
         let countMines = 0;
         while (countMines < totalMines) {
-            let x = Math.floor(Math.random() * 10);
-            let y = Math.floor(Math.random() * 10);
+            let x = Math.floor(Math.random() * sizeBoard);
+            let y = Math.floor(Math.random() * sizeBoard);
             if (Math.abs(x - FX) <= 1 && Math.abs(y - FY) <= 1) continue;
             if (!board[y][x].isMine) {
                 board[y][x].isMine = true;
@@ -76,13 +81,13 @@ function Game() {
     }
 
     function countNeighbors() {
-        for (let x = 0; x < 10; x++) {
-            for (let y = 0; y < 10; y++) {
+        for (let x = 0; x < sizeBoard; x++) {
+            for (let y = 0; y < sizeBoard; y++) {
                 if (board[y][x].isMine) {
                     for (let i = -1; i <= 1; i++) {
                         for (let j = -1; j <= 1; j++) {
                             if (i === 0 && j === 0) continue;
-                            else if (x + i >= 0 && x + i < 10 && y + j >= 0 && y + j < 10) {
+                            else if (x + i >= 0 && x + i < sizeBoard && y + j >= 0 && y + j < sizeBoard) {
                                 board[y + j][x + i].neighborMines++;
                             }
                         }
@@ -104,8 +109,8 @@ function Game() {
         if (cellData.isMine) { 
             isGameOver = true;
             alert("You Lose!");
-            for (let i = 0; i < 10; i++) {
-                for (let j = 0; j < 10; j++) {
+            for (let i = 0; i < sizeBoard; i++) {
+                for (let j = 0; j < sizeBoard; j++) {
                     if (board[i][j].isMine) {
                         const mineCell = document.querySelector(`.cell[data-x='${j}'][data-y='${i}']`);
                         mineCell.textContent = "💣";
@@ -133,7 +138,7 @@ function Game() {
                     if (i === 0 && j === 0) continue;
                     let Nx = x + i;
                     let Ny = y + j;
-                    if (Nx >= 0 && Nx < 10 && Ny >= 0 && Ny < 10) {
+                    if (Nx >= 0 && Nx < sizeBoard && Ny >= 0 && Ny < sizeBoard) {
                         const neighborData = board[Ny][Nx];
                         if (!neighborData.isRevealed && !neighborData.isFlagged) {
                             const neighborCell = document.querySelector(`.cell[data-x='${Nx}'][data-y='${Ny}']`);
@@ -157,16 +162,23 @@ function Game() {
     }
     function checkWin() {
         let revealedCount = 0;
-        for (let i = 0; i < 10; i++) {
-            for (let j = 0; j < 10; j++) {
+        for (let i = 0; i < sizeBoard; i++) {
+            for (let j = 0; j < sizeBoard; j++) {
                 if (board[i][j].isRevealed) {
                     revealedCount++;
                 }
             }
         }
-        if (revealedCount === 100 - totalMines) {
+        if (revealedCount === sizeBoard**2 - totalMines) {
             isGameOver = true;
             alert("You Win!");
+            button.classList.add("game-over");
+                button.classList.remove("hidden");
+                button.addEventListener("click", function () {
+                    location.reload();
+                    button.classList.remove("game-over");
+                    button.classList.add("hidden");
+                });
         }
     }
 }

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Парсер страниц</title>
+    <link rel="stylesheet" href="./css/parser.css">
+</head>
+<body>
+    <header>
+        <h1>Парсер сайтов</h1>
+        <form id="parseForm">
+            <input type="text" id="urlInput" placeholder="Введите URL (например, https://example.com)" required>
+            <button type="submit">Загрузить URL</button>
+            <button type="button" id="testBtn" style="background-color: #28a745;">Тест</button>
+        </form>
+    </header>
+
+    <div id="loading" class="hidden">Загрузка и парсинг...</div>
+    <div id="errorMsg" class="hidden" style="color: red; text-align: center; font-weight: bold; margin: 20px;"></div>
+    
+    <div id="resultContainer"></div>
+
+    <script src="./js/parser.js" defer></script>
+</body>
+</html>
